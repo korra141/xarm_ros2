@@ -36,8 +36,13 @@ def launch_setup(context, *args, **kwargs):
     robot_type = LaunchConfiguration('robot_type', default='xarm')
     ros2_control_plugin = LaunchConfiguration('ros2_control_plugin', default='')
     
-    add_realsense_d435i = LaunchConfiguration('add_realsense_d435i', default=False)
+    add_realsense_d435i = LaunchConfiguration('add_realsense_d435i', default=True)
     add_d435i_links = LaunchConfiguration('add_d435i_links', default=True)
+    use_gazebo_camera = LaunchConfiguration('use_gazebo_camera', default=True)
+    cam1_xyz = LaunchConfiguration('cam1_xyz', default='0.692 0.9 1.17')
+    cam1_rpy = LaunchConfiguration('cam1_rpy', default='0 1.5708 0')
+    cam2_xyz = LaunchConfiguration('cam2_xyz', default='0.6 0.86 1.17')
+    cam2_rpy = LaunchConfiguration('cam2_rpy', default='0 1.5708 0')
     model1300 = LaunchConfiguration('model1300', default=False)
     robot_sn = LaunchConfiguration('robot_sn', default='')
     attach_to = LaunchConfiguration('attach_to', default='world')
@@ -112,6 +117,11 @@ def launch_setup(context, *args, **kwargs):
                 add_bio_gripper=add_bio_gripper,
                 add_realsense_d435i=add_realsense_d435i,
                 add_d435i_links=add_d435i_links,
+                use_gazebo_camera=use_gazebo_camera,
+                cam1_xyz=cam1_xyz,
+                cam1_rpy=cam1_rpy,
+                cam2_xyz=cam2_xyz,
+                cam2_rpy=cam2_rpy,
                 add_other_geometry=add_other_geometry,
                 geometry_type=geometry_type,
                 geometry_mass=geometry_mass,
@@ -158,13 +168,17 @@ def launch_setup(context, *args, **kwargs):
             output='screen',
             arguments=[
                 '-topic', 'robot_description',
-                # '-name', '{}'.format(xarm_type),
                 '-name', 'UF_ROBOT',
                 '-x', '-0.2',
                 '-y', '-0.54' if robot_type.perform(context) == 'uf850' else '-0.5',
-                '-z', '1.021',
+                '-z', '0.8',
                 '-Y', '1.571',
-                # '-allow_renaming', 'true'
+                '-J', 'joint1', '0',
+                '-J', 'joint2', '0',
+                '-J', 'joint3', '-0.680',
+                '-J', 'joint4', '0',
+                '-J', 'joint5', '0.593',
+                '-J', 'joint6', '0.0'
             ],
             parameters=[{'use_sim_time': True}],
         )
@@ -186,6 +200,11 @@ def launch_setup(context, *args, **kwargs):
                 '/camera/depth/points@sensor_msgs/msg/PointCloud2@gz.msgs.PointCloudPacked',
                 '/camera/depth/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo',
                 '/camera/depth/image@sensor_msgs/msg/Image@gz.msgs.Image',
+            ])
+        if use_gazebo_camera.perform(context) == 'true':
+            args.extend([
+                '/cam1/image_raw@sensor_msgs/msg/Image@gz.msgs.Image',
+                '/cam2/image_raw@sensor_msgs/msg/Image@gz.msgs.Image',
             ])
         gz_bridge = Node(
             package='ros_gz_bridge',
@@ -217,8 +236,14 @@ def launch_setup(context, *args, **kwargs):
                 '-name', 'UF_ROBOT',
                 '-x', '-0.2',
                 '-y', '-0.54' if robot_type.perform(context) == 'uf850' else '-0.5',
-                '-z', '1.021',
+                '-z', '0.8',
                 '-Y', '1.571',
+                '-J', 'joint1', '0',
+                '-J', 'joint2', '0',
+                '-J', 'joint3', '-0.680',
+                '-J', 'joint4', '0',
+                '-J', 'joint5', '0.593',
+                '-J', 'joint6', '0.0'
                 # '-allow_renaming', 'true'
             ],
             parameters=[{'use_sim_time': True}],
@@ -272,9 +297,15 @@ def launch_setup(context, *args, **kwargs):
                 # '-entity', '{}'.format(xarm_type),
                 '-entity', 'UF_ROBOT',
                 '-x', '-0.2',
-                '-y', '-0.54' if robot_type.perform(context) == 'uf850' else '-0.5',
-                '-z', '1.021',
+                '-y', '0.54' if robot_type.perform(context) == 'uf850' else '-0.5',
+                '-z', '0.8',
                 '-Y', '1.571',
+                '-J', 'joint1', '0',
+                '-J', 'joint2', '0',
+                '-J', 'joint3', '-0.680',
+                '-J', 'joint4', '0',
+                '-J', 'joint5', '0.593',
+                '-J', 'joint6', '0.0'
             ],
             parameters=[{'use_sim_time': True}],
         )

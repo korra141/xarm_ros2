@@ -39,6 +39,11 @@ def launch_setup(context, *args, **kwargs):
     add_bio_gripper = LaunchConfiguration('add_bio_gripper', default=False)
     add_realsense_d435i = LaunchConfiguration('add_realsense_d435i', default=False)
     add_d435i_links = LaunchConfiguration('add_d435i_links', default=True)
+    use_gazebo_camera = LaunchConfiguration('use_gazebo_camera', default=False)
+    cam1_xyz = LaunchConfiguration('cam1_xyz', default='0.692 0.001 1.17')
+    cam1_rpy = LaunchConfiguration('cam1_rpy', default='0 1.5708 0')
+    cam2_xyz = LaunchConfiguration('cam2_xyz', default='0.0 0.692 1.17')
+    cam2_rpy = LaunchConfiguration('cam2_rpy', default='0 1.5708 -1.5708')
     add_other_geometry = LaunchConfiguration('add_other_geometry', default=False)
     geometry_type = LaunchConfiguration('geometry_type', default='box')
     geometry_mass = LaunchConfiguration('geometry_mass', default=0.1)
@@ -96,6 +101,11 @@ def launch_setup(context, *args, **kwargs):
         add_bio_gripper=add_bio_gripper,
         add_realsense_d435i=add_realsense_d435i,
         add_d435i_links=add_d435i_links,
+        use_gazebo_camera=use_gazebo_camera,
+        cam1_xyz=cam1_xyz,
+        cam1_rpy=cam1_rpy,
+        cam2_xyz=cam2_xyz,
+        cam2_rpy=cam2_rpy,
         add_other_geometry=add_other_geometry,
         geometry_type=geometry_type,
         geometry_mass=geometry_mass,
@@ -141,6 +151,11 @@ def launch_setup(context, *args, **kwargs):
             'show_rviz': 'true',
             'no_gui_ctrl': no_gui_ctrl,
             'gz_type': gz_type,
+            'use_gazebo_camera': use_gazebo_camera,
+            'cam1_xyz': cam1_xyz,
+            'cam1_rpy': cam1_rpy,
+            'cam2_xyz': cam2_xyz,
+            'cam2_rpy': cam2_rpy,
         }.items(),
     )
 

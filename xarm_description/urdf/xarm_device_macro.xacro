@@ -21,7 +21,11 @@
     add_realsense_d435i:=false
     add_d435i_links:=true
     use_gazebo_camera:=false
-    add_other_geometry:=false 
+    cam1_xyz:='0.692 0.001 1.17'
+    cam1_rpy:='0 1.5708 0'
+    cam2_xyz:='0.6 0.692 1.17'
+    cam2_rpy:='0 1.5708 -1.5708'
+    add_other_geometry:=false
     geometry_type:='box'
     geometry_mass:='0.1'
     geometry_radius:='0.1'
@@ -316,7 +320,8 @@
 
     <xacro:if value="${use_gazebo_camera}">
       <xacro:include filename="$(find xarm_description)/urdf/camera/camera.gazebo.xacro" />
-      <xacro:camera_gazebo prefix="${prefix}" />
+      <xacro:camera_gazebo prefix="${prefix}" camera_name="cam1" xyz="${cam1_xyz}" rpy="${cam1_rpy}" />
+      <xacro:camera_gazebo prefix="${prefix}" camera_name="cam2" xyz="${cam2_xyz}" rpy="${cam2_rpy}" />
     </xacro:if>
 
     <xacro:device_macro_end />

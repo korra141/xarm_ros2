@@ -11,18 +11,189 @@
         https://fuel.gazebosim.org/1.0/OpenRobotics/models/Sun
       </uri>
     </include>
-    <include>
-      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Table</uri>
-      <name>table</name>
-      <pose>0.0 -0.84 0 0 0 0</pose>
-    </include>
+    <model name="table">
+      <static>true</static>
+      <pose>0.0 -0.16 0 0 0 0</pose>
+      <link name="link">
+        <!-- Tabletop: 1.2m x 0.8m x 0.03m, surface at z=0.8m -->
+        <collision name="top_collision">
+          <pose>0 0 0.785 0 0 0</pose>
+          <geometry><box><size>1.2 0.8 0.03</size></box></geometry>
+        </collision>
+        <visual name="top_visual">
+          <pose>0 0 0.785 0 0 0</pose>
+          <geometry><box><size>1.2 0.8 0.03</size></box></geometry>
+          <material>
+            <ambient>0.6 0.4 0.2 1</ambient>
+            <diffuse>0.6 0.4 0.2 1</diffuse>
+          </material>
+        </visual>
+        <!-- Four legs -->
+        <collision name="leg1_collision">
+          <pose>0.55 0.35 0.4 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.8</size></box></geometry>
+        </collision>
+        <visual name="leg1_visual">
+          <pose>0.55 0.35 0.4 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.8</size></box></geometry>
+          <material><ambient>0.4 0.2 0.1 1</ambient><diffuse>0.4 0.2 0.1 1</diffuse></material>
+        </visual>
+        <collision name="leg2_collision">
+          <pose>-0.55 0.35 0.4 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.8</size></box></geometry>
+        </collision>
+        <visual name="leg2_visual">
+          <pose>-0.55 0.35 0.4 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.8</size></box></geometry>
+          <material><ambient>0.4 0.2 0.1 1</ambient><diffuse>0.4 0.2 0.1 1</diffuse></material>
+        </visual>
+        <collision name="leg3_collision">
+          <pose>0.55 -0.35 0.4 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.8</size></box></geometry>
+        </collision>
+        <visual name="leg3_visual">
+          <pose>0.55 -0.35 0.4 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.8</size></box></geometry>
+          <material><ambient>0.4 0.2 0.1 1</ambient><diffuse>0.4 0.2 0.1 1</diffuse></material>
+        </visual>
+        <collision name="leg4_collision">
+          <pose>-0.55 -0.35 0.4 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.8</size></box></geometry>
+        </collision>
+        <visual name="leg4_visual">
+          <pose>-0.55 -0.35 0.4 0 0 0</pose>
+          <geometry><box><size>0.05 0.05 0.8</size></box></geometry>
+          <material><ambient>0.4 0.2 0.1 1</ambient><diffuse>0.4 0.2 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Cubes -->
+    <model name="red_cube">
+      <static>false</static>
+      <pose>-0.2 -0.2 0.825 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="green_cube">
+      <static>false</static>
+      <pose>0.0 -0.1 0.825 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="blue_cube">
+      <static>false</static>
+      <pose>-0.5 0.12 0.825 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material>
+            <ambient>0 0 1 1</ambient>
+            <diffuse>0 0 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="yellow_cube">
+      <static>false</static>
+      <pose>-0.2 -0.5 0.825 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material>
+            <ambient>1 1 0 1</ambient>
+            <diffuse>1 1 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Plates (flat, thin boxes) -->
+    <model name="white_plate">
+      <static>true</static>
+      <pose>-0.4 0.2 0.8 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.05</radius><length>0.004</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.05</radius><length>0.004</length></cylinder></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="orange_plate">
+      <static>true</static>
+      <pose>-0.25 -0.4 0.8 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.1</radius><length>0.004</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.1</radius><length>0.004</length></cylinder></geometry>
+          <material>
+            <ambient>1 0.5 0 1</ambient>
+            <diffuse>1 0.5 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="purple_plate">
+      <static>true</static>
+      <pose>-0.25 -0.2 0.8 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.1</radius><length>0.004</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.1</radius><length>0.004</length></cylinder></geometry>
+          <material>
+            <ambient>0.5 0 0.5 1</ambient>
+            <diffuse>0.5 0 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
 
     <physics type="ode">
       <max_step_size>0.001</max_step_size>
       <real_time_factor>1</real_time_factor>
       <real_time_update_rate>1000</real_time_update_rate>
-      <!-- (2022-12-20) humble: change gravity from [0 0 -9.81] to [0 0 0] -->
-      <gravity>0 0 0</gravity>
+      <gravity>0 0 -9.81</gravity>
     </physics>
 
   </world>
